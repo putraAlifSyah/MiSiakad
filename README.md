@@ -1,3 +1,15 @@
+<p align="center">
+  <img src="https://img.shields.io/badge/LARAVEL-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white&labelColor=555555" alt="Laravel 13" />
+  <img src="https://img.shields.io/badge/REACT-18-61DAFB?style=for-the-badge&logo=react&logoColor=white&labelColor=555555" alt="React 18" />
+  <img src="https://img.shields.io/badge/POSTGRESQL-16-316192?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=555555" alt="PostgreSQL 16" />
+  <img src="https://img.shields.io/badge/REDIS-7-DC382D?style=for-the-badge&logo=redis&logoColor=white&labelColor=555555" alt="Redis 7" />
+  <img src="https://img.shields.io/badge/TAILWINDCSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white&labelColor=555555" alt="Tailwind CSS" />
+  <br />
+  <img src="https://img.shields.io/badge/PHP-8.5-777BB4?style=for-the-badge&logo=php&logoColor=white&labelColor=555555" alt="PHP 8.5" />
+  <img src="https://img.shields.io/badge/INERTIA.JS-V1-9553E9?style=for-the-badge&logo=inertia&logoColor=white&labelColor=555555" alt="Inertia.js" />
+  <img src="https://img.shields.io/badge/LICENSE-MIT-8CEE00?style=for-the-badge&labelColor=555555" alt="License MIT" />
+</p>
+
 # MiSiakad — Academic Information System (SIA)
 
 A web-based Academic Information System for higher education institutions: managing the entire academic cycle from student registration, study plan (KRS), scheduling, attendance, grading, finance, to graduation & digital diplomas. Built as a **modular monolith** with Laravel + React (Inertia.js) and PostgreSQL.
