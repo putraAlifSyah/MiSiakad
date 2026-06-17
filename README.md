@@ -1,59 +1,59 @@
-# MiSiakad — Sistem Informasi Akademik (SIA)
+# MiSiakad — Academic Information System (SIA)
 
-Sistem Informasi Akademik berbasis web untuk perguruan tinggi: mengelola seluruh siklus akademik mulai dari pendaftaran mahasiswa, KRS, jadwal, presensi, penilaian, keuangan, hingga wisuda & ijazah digital. Dibangun sebagai **monolith modular** dengan Laravel + React (Inertia.js) dan PostgreSQL.
+A web-based Academic Information System for higher education institutions: managing the entire academic cycle from student registration, study plan (KRS), scheduling, attendance, grading, finance, to graduation & digital diplomas. Built as a **modular monolith** with Laravel + React (Inertia.js) and PostgreSQL.
 
-> Status: **12 modul (sprint) selesai**, 127 automated test (546 assertion) lulus, terverifikasi end-to-end.
+> Status: **12 modules (sprints) completed**, 127 automated tests (546 assertions) passed, verified end-to-end.
 
 ---
 
-## Daftar Isi
+## Table of Contents
 
-- [Fitur Utama](#fitur-utama)
-- [Peran Pengguna (Role)](#peran-pengguna-role)
+- [Key Features](#key-features)
+- [User Roles](#user-roles)
 - [Tech Stack](#tech-stack)
-- [Prasyarat](#prasyarat)
-- [Instalasi](#instalasi)
-- [Konfigurasi `.env`](#konfigurasi-env)
-- [Menjalankan Aplikasi](#menjalankan-aplikasi)
-- [Akun Demo](#akun-demo)
-- [Dokumentasi Fitur per Modul](#dokumentasi-fitur-per-modul)
-- [Struktur Proyek](#struktur-proyek)
-- [Skema Database](#skema-database)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [`.env` Configuration](#env-configuration)
+- [Running the Application](#running-the-application)
+- [Demo Accounts](#demo-accounts)
+- [Feature Documentation per Module](#feature-documentation-per-module)
+- [Project Structure](#project-structure)
+- [Database Schema](#database-schema)
 - [API](#api)
-- [Pengujian](#pengujian)
-- [Panduan Pengguna](#panduan-pengguna)
-- [Catatan & Deviasi](#catatan--deviasi)
+- [Testing](#testing)
+- [User Guide](#user-guide)
+- [Notes & Deviations](#notes--deviations)
 
 ---
 
-## Fitur Utama
+## Key Features
 
-| # | Modul | Ringkasan |
-|---|-------|-----------|
-| 1 | **Autentikasi & RBAC** | Login, reset password, profil, 5 role + permission, audit log, blokir akun nonaktif |
-| 2 | **Manajemen Mahasiswa** | CRUD, generate NIM otomatis, status, foto, cari/filter, export CSV/PDF, master Fakultas & Prodi |
-| 3 | **Manajemen Dosen & Staf** | CRUD + akun otomatis, upload dokumen (SK/ijazah/sertifikat), jabatan fungsional, export |
-| 4 | **Akademik & Kurikulum** | CRUD mata kuliah, kurikulum per prodi, prasyarat MK, mata kuliah wajib/pilihan |
-| 5 | **Jadwal Kuliah & Ujian** | Penjadwalan + **deteksi konflik otomatis** (ruang & dosen), jadwal UTS/UAS, export PDF, master Ruang |
-| 6 | **KRS Online** | Pengisian KRS, validasi SKS & kuota & prasyarat, approval dosen wali, cetak KRS PDF |
-| 7 | **Presensi & Absensi** | Input presensi per pertemuan, **presensi via QR code**, rekap kehadiran + penanda < 75% |
-| 8 | **Nilai & Penilaian** | Komponen & bobot nilai, kalkulasi nilai akhir + huruf, IPS/IPK otomatis, KHS & transkrip PDF, kunci nilai |
-| 9 | **Keuangan** | Generate tagihan SPP/UKT massal, pembayaran (gateway sandbox + callback), denda otomatis, beasiswa, bukti PDF |
-| 10 | **Wisuda & Kelulusan** | Cek syarat otomatis, pendaftaran wisuda, **ijazah digital PDF + QR**, verifikasi publik, predikat otomatis |
-| 11 | **Laporan & Dashboard** | Dashboard per role, statistik akademik, distribusi nilai, export PDDIKTI |
-| 12 | **Notifikasi & Pendukung** | Notifikasi in-app, pengumuman, pengajuan surat online, EDOM (evaluasi dosen) |
+| # | Module | Summary |
+|---|--------|---------|
+| 1 | **Authentication & RBAC** | Login, password reset, profile, 5 roles + permissions, audit log, block inactive accounts |
+| 2 | **Student Management** | CRUD, auto-generate Student ID (NIM), status, photo, search/filter, CSV/PDF export, master Faculty & Study Program |
+| 3 | **Lecturer & Staff Management** | CRUD + auto-account generation, document upload (Decrees/diplomas/certificates), functional positions, export |
+| 4 | **Academic & Curriculum** | Course CRUD, curriculum per study program, course prerequisites, mandatory/elective courses |
+| 5 | **Class & Exam Scheduling** | Scheduling + **automatic conflict detection** (room & lecturer), Midterm/Final Exam schedules, PDF export, master Room |
+| 6 | **Online Study Plan (KRS)** | KRS filling, credit (SKS) & quota & prerequisite validation, academic advisor approval, print KRS PDF |
+| 7 | **Attendance** | Input attendance per meeting, **QR code attendance**, attendance summary + < 75% auto-flagging |
+| 8 | **Grades & Assessment** | Grading components & weights, final grade + letter calculation, automatic Semester/Cumulative GPA, Semester Grade Report (KHS) & Transcript PDF, lock grades |
+| 9 | **Finance** | Generate mass tuition bills (SPP/UKT), payments (sandbox gateway + callback), automatic fines, scholarships, payment receipt PDF |
+| 10 | **Graduation** | Automatic requirement check, graduation registration, **digital diploma PDF + QR**, public verification, automatic predicates |
+| 11 | **Reports & Dashboard** | Role-based dashboard, academic statistics, grade distribution, PDDIKTI export |
+| 12 | **Notifications & Support** | In-app notifications, announcements, online letter requests, Lecturer Evaluation (EDOM) |
 
 ---
 
-## Peran Pengguna (Role)
+## User Roles
 
-| Role | Akses utama |
+| Role | Main Access |
 |------|-------------|
-| **Admin** | Akses penuh: manajemen pengguna, semua modul akademik & keuangan, audit log |
-| **Staf Akademik** | Manajemen mahasiswa/dosen/akademik, jadwal, keuangan, wisuda, surat, pengumuman |
-| **Dosen** | Persetujuan KRS (sebagai dosen wali), presensi, input nilai kelas yang diampu |
-| **Mahasiswa** | KRS, lihat nilai (KHS/transkrip), keuangan, wisuda, surat online, EDOM, presensi QR |
-| **Pimpinan** | Dashboard statistik & laporan akademik (read-only) |
+| **Admin** | Full access: user management, all academic & finance modules, audit logs |
+| **Academic Staff** | Student/lecturer/academic management, schedules, finance, graduation, letters, announcements |
+| **Lecturer** | KRS approval (as academic advisor), attendance, input grades for assigned classes |
+| **Student** | KRS, view grades (KHS/transcript), finance, graduation, online letters, EDOM, QR attendance |
+| **Leader (Pimpinan)** | Academic statistics & reports dashboard (read-only) |
 
 ---
 
@@ -67,74 +67,74 @@ Cache/Session/Queue : Redis 7 (via predis)
 Auth         : Laravel Breeze
 PDF          : barryvdh/laravel-dompdf
 QR Code      : endroid/qr-code (server) + qrcode (client)
-Pembayaran   : Abstraksi gateway (mode simulasi sandbox; siap Midtrans/Xendit)
-Testing      : PHPUnit (127 feature/unit test)
+Payment      : Gateway abstraction (sandbox simulation mode; ready for Midtrans/Xendit)
+Testing      : PHPUnit (127 feature/unit tests)
 ```
 
 ---
 
-## Prasyarat
+## Prerequisites
 
-Pastikan terpasang di sistem Anda:
+Ensure the following are installed on your system:
 
-- **PHP** ≥ 8.3 (diuji pada 8.5) dengan ekstensi: `pdo_pgsql`, `gd`, `mbstring`, `openssl`
+- **PHP** ≥ 8.3 (tested on 8.5) with extensions: `pdo_pgsql`, `gd`, `mbstring`, `openssl`
 - **Composer** ≥ 2.7
 - **Node.js** ≥ 20 & npm
 - **PostgreSQL** ≥ 16
-- **Redis** ≥ 7 (opsional untuk lokal; bisa diganti driver `database`/`file`)
+- **Redis** ≥ 7 (optional for local development; can be replaced with `database`/`file` driver)
 
-> **macOS:** disarankan [Laravel Herd](https://herd.laravel.com) + `brew install postgresql@16 redis`.
-> **Windows:** disarankan [Laragon](https://laragon.org).
+> **macOS:** Recommended to use [Laravel Herd](https://herd.laravel.com) + `brew install postgresql@16 redis`.
+> **Windows:** Recommended to use [Laragon](https://laragon.org).
 
 ---
 
-## Instalasi
+## Installation
 
 ```bash
-# 1. Clone repositori
+# 1. Clone the repository
 git clone https://github.com/putraAlifSyah/MiSiakad.git
 cd MiSiakad
 
-# 2. Install dependency
+# 2. Install dependencies
 composer install
 npm install
 
-# 3. Siapkan environment
+# 3. Setup environment
 cp .env.example .env
 php artisan key:generate
 
-# 4. Buat database PostgreSQL
+# 4. Create PostgreSQL database
 psql -U <user> -c "CREATE DATABASE sia_db;"
 
-# 5. Sesuaikan kredensial DB di .env (lihat bagian berikut), lalu migrasi + seed
+# 5. Adjust DB credentials in .env (see section below), then migrate + seed
 php artisan migrate --seed
 
-# 6. Symlink storage (untuk file upload yang bisa diakses publik)
+# 6. Symlink storage (for publicly accessible uploaded files)
 php artisan storage:link
 
-# 7. Build aset frontend
+# 7. Build frontend assets
 npm run build
 ```
 
 ---
 
-## Konfigurasi `.env`
+## `.env` Configuration
 
-Bagian penting yang perlu disesuaikan:
+Important sections to adjust:
 
 ```env
 APP_NAME="SIA Kampus"
 APP_URL=http://localhost:8000
-APP_LOCALE=id
+APP_LOCALE=en
 
 DB_CONNECTION=pgsql
 DB_HOST=127.0.0.1
 DB_PORT=5432
 DB_DATABASE=sia_db
-DB_USERNAME=postgres        # sesuaikan; di Homebrew macOS biasanya username sistem
-DB_PASSWORD=                # isi sesuai konfigurasi PostgreSQL Anda
+DB_USERNAME=postgres        # adjust accordingly; in macOS Homebrew usually system username
+DB_PASSWORD=                # fill according to your PostgreSQL configuration
 
-# Redis (opsional). Jika tidak pakai Redis, ganti ketiganya ke "database" atau "file".
+# Redis (optional). If not using Redis, change these three to "database" or "file".
 CACHE_STORE=redis
 SESSION_DRIVER=redis
 QUEUE_CONNECTION=redis
@@ -142,151 +142,151 @@ REDIS_CLIENT=predis
 
 FILESYSTEM_DISK=local
 
-# Email — di lokal cukup "log" (email tertulis ke storage/logs/laravel.log)
+# Email — locally "log" is sufficient (emails written to storage/logs/laravel.log)
 MAIL_MAILER=log
 ```
 
-> **Tanpa Redis?** Ubah `CACHE_STORE=database`, `SESSION_DRIVER=database`, `QUEUE_CONNECTION=database` lalu jalankan `php artisan migrate`.
+> **Without Redis?** Change `CACHE_STORE=database`, `SESSION_DRIVER=database`, `QUEUE_CONNECTION=database` then run `php artisan migrate`.
 
 ---
 
-## Menjalankan Aplikasi
+## Running the Application
 
-Buka 3 terminal (dari folder proyek):
+Open 3 terminals (from the project folder):
 
 ```bash
 php artisan serve        # Terminal 1 → http://localhost:8000
 npm run dev              # Terminal 2 → Vite dev server (hot reload)
-php artisan queue:work   # Terminal 3 → worker antrian (notifikasi, dll)
+php artisan queue:work   # Terminal 3 → queue worker (notifications, etc.)
 ```
 
-Akses di browser: **http://localhost:8000**
+Access in browser: **http://localhost:8000**
 
 ---
 
-## Akun Demo
+## Demo Accounts
 
-Setelah `php artisan migrate --seed`, tersedia akun berikut (password semua: **`password`**):
+After running `php artisan migrate --seed`, the following accounts are available (password for all: **`password`**):
 
 | Email | Role |
 |-------|------|
 | `admin@sia.test` | Admin |
-| `pimpinan@sia.test` | Pimpinan |
-| `staf@sia.test` | Staf Akademik |
-| `dosen@sia.test` | Dosen |
-| `mahasiswa@sia.test` | Mahasiswa |
+| `pimpinan@sia.test` | Leader |
+| `staf@sia.test` | Academic Staff |
+| `dosen@sia.test` | Lecturer |
+| `mahasiswa@sia.test` | Student |
 
-Seeder juga membuat data contoh (1 fakultas, 1 prodi, 3 mata kuliah, 3 jadwal semester ganjil 2026) sehingga alur **KRS → presensi → nilai → keuangan → wisuda** dapat langsung dicoba.
-
----
-
-## Dokumentasi Fitur per Modul
-
-### 1. Autentikasi & Manajemen Pengguna
-- Login/logout, registrasi, reset password via email, halaman profil.
-- **RBAC**: 5 role (admin, pimpinan, staf, dosen, mahasiswa) dengan 12 permission. Middleware `role:` dan `permission:` menjaga setiap route.
-- **Manajemen pengguna** (admin): CRUD, reset password, aktif/nonaktif, cari & filter per role.
-- **Audit log**: mencatat login/logout dan setiap aksi penting (create/update/delete) beserta IP & user agent.
-- Akun nonaktif otomatis ditolak masuk.
-
-### 2. Manajemen Mahasiswa
-- CRUD mahasiswa oleh admin/staf; **NIM digenerate otomatis** (format `{angkatan}{prodi}{urut}`, mis. `2026010001`).
-- Akun login mahasiswa dibuat otomatis (password awal `password`).
-- Status: Aktif / Cuti / Non-aktif / DO / Lulus.
-- Upload foto, pencarian & filter (nama/NIM/prodi/status/angkatan), export **CSV & PDF**.
-- Master data: CRUD **Fakultas** & **Program Studi** (jenjang, akreditasi).
-
-### 3. Manajemen Dosen & Staf
-- CRUD dosen & staf + akun login otomatis.
-- Upload dokumen dosen (SK, ijazah, sertifikat, lainnya) ke penyimpanan lokal.
-- Manajemen jabatan fungsional (Asisten Ahli → Guru Besar) & golongan.
-- Export data dosen (CSV/PDF) & staf (CSV).
-
-### 4. Akademik & Kurikulum
-- CRUD mata kuliah (kode, SKS, semester, jenis wajib/pilihan).
-- Kurikulum per prodi + pengelolaan mata kuliah dalam kurikulum (dengan semester & total SKS).
-- Pengaturan **prasyarat mata kuliah** (relasi antar-MK).
-
-### 5. Jadwal Kuliah & Ujian
-- Penjadwalan kuliah per semester (MK, dosen, ruang, hari, jam, kelas, kuota).
-- **Deteksi konflik otomatis**: menolak jadwal jika ruang atau dosen bentrok pada hari & jam yang beririsan.
-- Penjadwalan ujian UTS/UAS + deteksi konflik ruang per tanggal.
-- Filter (semester/dosen/ruang), export jadwal **PDF**. Master **Ruang**.
-
-### 6. KRS Online
-- Mahasiswa membuat KRS per semester, memilih jadwal yang tersedia.
-- Validasi otomatis: **batas 24 SKS**, **kuota kelas**, **prasyarat MK**, anti-duplikat semester.
-- Alur status: `draft → diajukan → disetujui / ditolak` (ditolak dapat direvisi).
-- **Approval oleh dosen wali** (hanya mahasiswa bimbingannya).
-- Cetak KRS **PDF** setelah disetujui. Notifikasi status terkirim ke mahasiswa.
-
-### 7. Presensi & Absensi
-- Dosen membuat pertemuan & menginput presensi (hadir/izin/sakit/alpha) untuk peserta kelas (dari KRS disetujui).
-- **Presensi mandiri via QR code**: tiap pertemuan punya token QR (aktif 3 jam); mahasiswa scan untuk hadir.
-- Rekap kehadiran per mahasiswa + penanda otomatis bila **< 75%**.
-
-### 8. Nilai & Penilaian
-- Dosen menyusun komponen & bobot nilai (mis. Tugas 30% / UTS 30% / UAS 40%, total wajib 100%).
-- Input nilai per komponen → **nilai akhir, huruf (A/B+/B/C+/C/D/E), bobot mutu** dihitung otomatis.
-- **IPS** (per semester) & **IPK** (kumulatif) otomatis.
-- Mahasiswa mengunduh **KHS** (per semester) & **Transkrip** dalam PDF.
-- Dosen dapat **mengunci** nilai agar tidak bisa diubah lagi.
-
-### 9. Keuangan Mahasiswa
-- Generate tagihan **SPP/UKT** massal per prodi/angkatan (anti-duplikat).
-- **Pembayaran** via Virtual Account/transfer/e-wallet — mode **simulasi sandbox** (langsung lunas), siap diganti Midtrans/Xendit. Endpoint **callback** tersedia untuk gateway nyata.
-- **Denda keterlambatan** otomatis (5% bila lewat jatuh tempo).
-- Manajemen **beasiswa** & potongan tagihan. Riwayat transaksi + **bukti pembayaran PDF**.
-
-### 10. Wisuda & Kelulusan
-- **Cek syarat kelulusan otomatis**: total SKS lulus ≥ 144, IPK ≥ 2.0, bebas tunggakan.
-- Mahasiswa mendaftar wisuda online + upload dokumen (hanya jika memenuhi syarat).
-- Staf memverifikasi → otomatis membuat data kelulusan (IPK akhir, total SKS, no. ijazah, **predikat**).
-- **Predikat otomatis**: Cum Laude / Sangat Memuaskan / Memuaskan.
-- **Ijazah digital PDF + QR code**; QR mengarah ke halaman **verifikasi publik** (tanpa login).
-
-### 11. Laporan & Dashboard
-- **Dashboard kontekstual per role** (mahasiswa: IPK/SKS/tagihan/KRS; dosen: kelas & KRS pending; pimpinan: statistik agregat).
-- Laporan statistik: distribusi nilai, status mahasiswa, rekap per prodi (rata IPK, lulus, DO).
-- **Export PDDIKTI/Forlap** (CSV) dengan filter prodi/angkatan.
-
-### 12. Notifikasi & Fitur Pendukung
-- **Notifikasi in-app** (lonceng + badge) — terkirim saat KRS disetujui/ditolak, surat diproses, pengumuman terbit.
-- **Pengumuman** kampus (target per role) — dikelola admin/staf, dilihat semua role.
-- **Pengajuan surat online** (aktif kuliah, rekomendasi) — mahasiswa ajukan, staf proses & unggah PDF.
-- **EDOM** — kuesioner evaluasi dosen (5 aspek, skala 1–5) per kelas yang diambil.
+The seeder also creates sample data (1 faculty, 1 study program, 3 courses, 3 odd semester 2026 schedules) so the flow of **KRS → attendance → grades → finance → graduation** can be tested immediately.
 
 ---
 
-## Struktur Proyek
+## Feature Documentation per Module
+
+### 1. Authentication & User Management
+- Login/logout, registration, password reset via email, profile page.
+- **RBAC**: 5 roles (admin, leader, staff, lecturer, student) with 12 permissions. `role:` and `permission:` middleware protect every route.
+- **User management** (admin): CRUD, reset password, active/inactive, search & filter per role.
+- **Audit log**: records login/logout and every important action (create/update/delete) along with IP & user agent.
+- Inactive accounts are automatically denied login.
+
+### 2. Student Management
+- Student CRUD by admin/staff; **Student ID (NIM) auto-generated** (format `{year}{study_program}{sequence}`, e.g., `2026010001`).
+- Student login account automatically created (initial password `password`).
+- Status: Active / On Leave / Inactive / Dropout / Graduated.
+- Photo upload, search & filter (name/NIM/study program/status/year), **CSV & PDF** export.
+- Master data: **Faculty** & **Study Program** (level, accreditation) CRUD.
+
+### 3. Lecturer & Staff Management
+- Lecturer & staff CRUD + automatic login account.
+- Upload lecturer documents (Decrees, diplomas, certificates, others) to local storage.
+- Management of functional positions (from Assistant Professor to Full Professor) & grades.
+- Export lecturer (CSV/PDF) & staff (CSV) data.
+
+### 4. Academic & Curriculum
+- Course CRUD (code, credits, semester, mandatory/elective type).
+- Curriculum per study program + course management within curriculum (with semester & total credits).
+- Setup **course prerequisites** (inter-course relations).
+
+### 5. Class & Exam Scheduling
+- Class scheduling per semester (Course, lecturer, room, day, time, class, quota).
+- **Automatic conflict detection**: rejects schedules if room or lecturer clashes on overlapping days & times.
+- Midterm/Final Exam scheduling + room conflict detection per date.
+- Filter (semester/lecturer/room), schedule export to **PDF**. Master **Room**.
+
+### 6. Online Study Plan (KRS)
+- Students create KRS per semester, choosing available schedules.
+- Automatic validation: **24 credits limit**, **class quota**, **course prerequisites**, anti-duplicate semester.
+- Status flow: `draft → submitted → approved / rejected` (rejected can be revised).
+- **Approval by academic advisor** (only for their mentees).
+- Print KRS **PDF** after approval. Status notifications sent to students.
+
+### 7. Attendance
+- Lecturers create meetings & input attendance (present/excused/sick/absent) for class participants (from approved KRS).
+- **Self-attendance via QR code**: each meeting has a QR token (active for 3 hours); students scan to mark attendance.
+- Attendance summary per student + automatic flagging if **< 75%**.
+
+### 8. Grades & Assessment
+- Lecturers set grade components & weights (e.g., Assignments 30% / Midterm 30% / Final 40%, mandatory total 100%).
+- Grade input per component → **final grade, letter (A/B+/B/C+/C/D/E), grade points** calculated automatically.
+- Automatic **Semester GPA (IPS)** & **Cumulative GPA (IPK)**.
+- Students download **Semester Grade Report (KHS)** & **Transcript** in PDF.
+- Lecturers can **lock** grades so they can no longer be changed.
+
+### 9. Student Finance
+- Generate mass **tuition bills (SPP/UKT)** per study program/year (anti-duplicate).
+- **Payment** via Virtual Account/transfer/e-wallet — **sandbox simulation** mode (instantly paid), ready to be replaced with Midtrans/Xendit. **Callback** endpoint available for real gateways.
+- Automatic **late fines** (5% if past due date).
+- **Scholarship** & bill discount management. Transaction history + **payment receipt PDF**.
+
+### 10. Graduation
+- **Automatic graduation requirements check**: total passed credits ≥ 144, GPA ≥ 2.0, no arrears.
+- Students register for graduation online + document upload (only if requirements are met).
+- Staff verify → automatically creates graduation data (final GPA, total credits, diploma number, **predicate**).
+- **Automatic predicates**: Cum Laude / Highly Satisfactory / Satisfactory.
+- **Digital diploma PDF + QR code**; QR directs to a **public verification** page (no login required).
+
+### 11. Reports & Dashboard
+- **Contextual dashboard per role** (student: GPA/credits/bills/KRS; lecturer: classes & pending KRS; leader: aggregate statistics).
+- Statistical reports: grade distribution, student status, summary per study program (average GPA, graduated, dropout).
+- **PDDIKTI/Forlap export** (CSV) with study program/year filters.
+
+### 12. Notifications & Support Features
+- **In-app notifications** (bell + badge) — sent when KRS approved/rejected, letters processed, announcements published.
+- Campus **announcements** (targeted per role) — managed by admin/staff, viewed by all roles.
+- **Online letter requests** (active student, recommendation) — requested by students, processed by staff with PDF upload.
+- **EDOM** — lecturer evaluation questionnaire (5 aspects, scale 1–5) per enrolled class.
+
+---
+
+## Project Structure
 
 ```
 sia-app/
 ├── app/
-│   ├── Http/Controllers/      # per modul: Admin, Akademik, SDM, Keuangan, Wisuda, Dosen, Mahasiswa, Laporan, Master
+│   ├── Http/Controllers/      # per module: Admin, Academic, HR, Finance, Graduation, Lecturer, Student, Reports, Master
 │   ├── Http/Middleware/       # EnsureUserHasRole, EnsureUserHasPermission, EnsureUserIsActive
-│   ├── Models/                # 30 Eloquent model
+│   ├── Models/                # 30 Eloquent models
 │   └── Services/              # NimGenerator, NilaiCalculator, IpCalculator, JadwalConflictChecker,
 │                              # DendaCalculator, PaymentService, PredikatCalculator, KelulusanService,
 │                              # QrGenerator, CsvExporter, AuditLogger, NotificationService
 ├── database/
-│   ├── migrations/            # skema lengkap (auth, struktur, akademik, KRS, presensi, nilai, keuangan, wisuda, pendukung)
-│   └── seeders/               # RbacSeeder + DatabaseSeeder (akun demo + data contoh)
+│   ├── migrations/            # complete schema (auth, structure, academic, KRS, attendance, grades, finance, graduation, support)
+│   └── seeders/               # RbacSeeder + DatabaseSeeder (demo accounts + sample data)
 ├── resources/js/
-│   ├── Pages/                 # halaman Inertia/React per modul
-│   ├── Components/            # FlashMessage, Pagination, Modal, dll (reusable)
-│   └── Layouts/               # AuthenticatedLayout (nav dropdown data-driven), GuestLayout
-├── resources/views/pdf/       # template PDF (mahasiswa, dosen, jadwal, krs, khs, transkrip, ijazah, bukti)
-├── routes/web.php             # seluruh route aplikasi
-├── routes/api.php             # callback pembayaran
-└── tests/Feature/             # 127 test (per modul + smoke + lifecycle + auth + validasi/keamanan)
+│   ├── Pages/                 # Inertia/React pages per module
+│   ├── Components/            # FlashMessage, Pagination, Modal, etc. (reusable)
+│   └── Layouts/               # AuthenticatedLayout (data-driven nav dropdown), GuestLayout
+├── resources/views/pdf/       # PDF templates (student, lecturer, schedule, krs, khs, transcript, diploma, receipt)
+├── routes/web.php             # all application routes
+├── routes/api.php             # payment callback
+└── tests/Feature/             # 127 tests (per module + smoke + lifecycle + auth + validation/security)
 ```
 
 ---
 
-## Skema Database
+## Database Schema
 
-Tabel utama (≈30): `users`, `roles`, `permissions`, `role_permissions`, `audit_logs`, `fakultas`, `prodi`,
+Main tables (≈30): `users`, `roles`, `permissions`, `role_permissions`, `audit_logs`, `fakultas`, `prodi`,
 `mahasiswa`, `dosen`, `staf`, `mata_kuliah`, `kurikulum`, `kurikulum_mk`, `prasyarat`, `ruang`, `jadwal`,
 `jadwal_ujian`, `krs`, `krs_detail`, `pertemuan`, `presensi`, `nilai`, `nilai_komponen`, `tagihan`,
 `pembayaran`, `beasiswa`, `wisuda`, `kelulusan`, `pendaftaran_wisuda`, `app_notifications`, `pengumuman`,
@@ -296,46 +296,46 @@ Tabel utama (≈30): `users`, `roles`, `permissions`, `role_permissions`, `audit
 
 ## API
 
-`POST /api/pembayaran/callback` — endpoint callback untuk payment gateway (Midtrans/Xendit).
+`POST /api/pembayaran/callback` — callback endpoint for payment gateway (Midtrans/Xendit).
 
 ```json
 { "transaction_id": "SIM-XXXX", "status": "sukses" }
 ```
 
-Menandai pembayaran sukses/gagal & memperbarui status tagihan. (Untuk produksi: tambahkan verifikasi signature gateway.)
+Marks payment as successful/failed & updates bill status. (For production: add gateway signature verification.)
 
 ---
 
-## Pengujian
+## Testing
 
 ```bash
 php artisan test
 ```
 
-Memerlukan database test `sia_db_test` (PostgreSQL). Buat sekali:
+Requires `sia_db_test` (PostgreSQL) database. Create once:
 
 ```bash
 psql -U <user> -c "CREATE DATABASE sia_db_test;"
 ```
 
-Cakupan: **127 test / 546 assertion** — meliputi setiap modul (positif & negatif), smoke-render seluruh halaman untuk semua role, integrasi siklus penuh, otorisasi mutasi, validasi input, dan keamanan (SQL injection, XSS, mass-assignment).
+Coverage: **127 tests / 546 assertions** — covers every module (positive & negative), smoke-render of all pages for all roles, full lifecycle integration, mutation authorization, input validation, and security (SQL injection, XSS, mass-assignment).
 
 ---
 
-## Panduan Pengguna
+## User Guide
 
-Panduan langkah-demi-langkah per role tersedia di **[`docs/PANDUAN-PENGGUNA.md`](docs/PANDUAN-PENGGUNA.md)**.
-
----
-
-## Catatan & Deviasi
-
-- Dibangun pada **Laravel 13 / PHP 8.5** (rencana awal menyebut Laravel 11) — kompatibel & terbaru.
-- Redis memakai client **predis** (PHP murni) agar tidak butuh ekstensi phpredis.
-- Upload file memakai **local disk** (`storage/app/public`).
-- Export "Excel" memakai **CSV (UTF-8 BOM)** — terbuka mulus di Excel — karena phpspreadsheet belum mendukung PHP 8.5.
-- Pembayaran berjalan dalam **mode simulasi** untuk pengembangan lokal; ganti `PaymentService` untuk integrasi gateway nyata.
+A step-by-step guide per role is available in **[`docs/PANDUAN-PENGGUNA.md`](docs/PANDUAN-PENGGUNA.md)**.
 
 ---
 
-*Dibangun mengikuti dokumen `SIA_Implementation_Plan.md`. Lihat `PROGRESS.md` untuk status detail tiap modul.*
+## Notes & Deviations
+
+- Built on **Laravel 13 / PHP 8.5** (initial plan stated Laravel 11) — compatible & latest.
+- Redis uses **predis** client (pure PHP) so it doesn't require the phpredis extension.
+- File upload uses **local disk** (`storage/app/public`).
+- "Excel" export uses **CSV (UTF-8 BOM)** — opens smoothly in Excel — because phpspreadsheet doesn't support PHP 8.5 yet.
+- Payments run in **simulation mode** for local development; swap `PaymentService` for real gateway integration.
+
+---
+
+*Built following the `SIA_Implementation_Plan.md` document. See `PROGRESS.md` for the detailed status of each module.*
